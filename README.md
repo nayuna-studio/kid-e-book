@@ -1,11 +1,31 @@
-<div align="center">
+# Children's Book Generator - Supabase Admin Setup Instructions
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This project uses Supabase Auth + Admin Roles to control administrative access to the platform catalogs, AI models, prompts, and order histories.
 
-  <h1>Built with AI Studio</h2>
+## How to Set Up an Admin User
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+To register and authorize a new administrator, follow these steps:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. **Create Supabase Auth User:**
+   - Go to your **Supabase Dashboard** -> **Authentication** -> **Users**.
+   - Click **Add User** -> **Create User**.
+   - Input the administrator's email and password, then click **Create**.
 
-</div>
+2. **Retrieve User UUID:**
+   - Copy the newly created user's **User UID** (UUID) from the Users list.
+
+3. **Authorize in `admin_users` table:**
+   - Go to your **Supabase SQL Editor**.
+   - Run the following SQL command to link the Auth user with active admin roles:
+     ```sql
+     insert into public.admin_users (user_id, email, role, is_active)
+     values (
+       'USER_UUID_HERE', 
+       'admin@email.com', 
+       'admin', 
+       true
+     );
+     ```
+     *(Replace `USER_UUID_HERE` with the copied UID and `admin@email.com` with the administrator's email).*
+
+Now, the user can navigate to `/admin/login`, enter their email and password, and safely enter the admin console!

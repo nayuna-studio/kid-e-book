@@ -1,0 +1,6 @@
+{
+  "name": "AI Children's Book Generator",
+  "description": "Create personalized AI children's books with custom details, themes, illustrations, and digital PDF downloads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
